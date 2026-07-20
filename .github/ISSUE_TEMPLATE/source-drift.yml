@@ -1,0 +1,35 @@
+name: Source drift
+description: Record a public-source schema or semantic change.
+title: "source: "
+labels: ["stage:validation", "type:source-drift"]
+body:
+  - type: input
+    id: dataset
+    attributes:
+      label: Source and dataset ID
+    validations:
+      required: true
+  - type: input
+    id: observed
+    attributes:
+      label: First observed UTC time
+    validations:
+      required: true
+  - type: textarea
+    id: drift
+    attributes:
+      label: Field, type, value, pagination, or timestamp drift
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Validation and operational impact
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Minimal redacted evidence and acceptance tests
+    validations:
+      required: true

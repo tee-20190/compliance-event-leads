@@ -1,0 +1,30 @@
+[
+  {
+    "source_record_id": "oath:SYN-0001",
+    "ticket_number": "SYN-0001",
+    "charge_1_code": "AW51",
+    "violation_date": "2026-07-01T00:00:00.000",
+    "hearing_date": "2026-08-15T09:00:00.000",
+    "hearing_status": "Hearing Scheduled",
+    "compliance_status": "Penalty Due",
+    "balance_due": "500",
+    "violation_location_borough": "MANHATTAN",
+    "violation_location_house": "100",
+    "violation_location_street_name": "EXAMPLE AVENUE",
+    "violation_location_zip_code": "00000"
+  },
+  {
+    "source_record_id": "oath:SYN-0002",
+    "ticket_number": "SYN-0002",
+    "charge_1_code": "AW52",
+    "violation_date": "2026-07-02T00:00:00.000",
+    "hearing_date": "2026-08-20T10:00:00.000",
+    "hearing_status": "Hearing Scheduled",
+    "compliance_status": "Penalty Due",
+    "balance_due": "250",
+    "violation_location_borough": "BROOKLYN",
+    "violation_location_house": "200",
+    "violation_location_street_name": "SAMPLE STREET",
+    "violation_location_zip_code": "00000"
+  }
+]

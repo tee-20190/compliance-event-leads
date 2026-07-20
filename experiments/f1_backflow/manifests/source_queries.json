@@ -1,0 +1,36 @@
+{
+  "manifest_version": 1,
+  "captured_on": "2026-07-20",
+  "sources": [
+    {
+      "name": "OATH Hearings Division Case Status",
+      "dataset_id": "38n4-tikp",
+      "base_url": "https://data.cityofnewyork.us/resource/38n4-tikp.json",
+      "read_only": true,
+      "charge_families": ["AW51", "AW52"],
+      "required_fields": [
+        "ticket_number",
+        "violation_date",
+        "charge_1_code",
+        "hearing_date",
+        "hearing_status",
+        "compliance_status",
+        "balance_due"
+      ]
+    },
+    {
+      "name": "HPD Multiple Dwelling Registrations",
+      "dataset_id": "tesw-yqqr",
+      "base_url": "https://data.cityofnewyork.us/resource/tesw-yqqr.json",
+      "read_only": true,
+      "required_fields": ["registrationid", "boro", "housenumber", "streetname"]
+    },
+    {
+      "name": "HPD Registration Contacts",
+      "dataset_id": "feu5-w2e2",
+      "base_url": "https://data.cityofnewyork.us/resource/feu5-w2e2.json",
+      "read_only": true,
+      "required_fields": ["registrationid", "type"]
+    }
+  ]
+}

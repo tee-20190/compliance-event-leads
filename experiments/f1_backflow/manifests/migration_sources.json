@@ -1,0 +1,12 @@
+{
+  "manifest_version": 1,
+  "copied_on": "2026-07-20",
+  "files": [
+    {"source": "f1/census_f1.py", "destination": "instrumentation/census_f1.py", "sha256": "88fb13ce9de4279a54bc468b529bd611ed25a758819f24f0017968ef1d983f86"},
+    {"source": "f1/t8_corrections.py", "destination": "instrumentation/t8_corrections.py", "sha256": "77275d8769095f2af62d22dbfda4f010a7bf6acdda9462d86f364e733e24e6be"},
+    {"source": "f1/gen_audit_v3.py", "destination": "instrumentation/gen_audit_v3.py", "sha256": "ff8dbda73095c1b4f291dbee20c018e126f5fa6d2df3e8f4f570e1c63bcd3366"},
+    {"source": "f1/keys_f1.py", "destination": "instrumentation/keys_f1.py", "sha256": "e220f01d2f82a469f2b55a835d8f91df04db7d156e400a5ece0349ccd60f0dee"},
+    {"source": "loggers/logger_common.py", "destination": "instrumentation/logger_common.py", "sha256": "144e9501bf8e58283b1462134c0bbfdbb1f575556871799facaf894bbe090d37"},
+    {"source": "loggers/logger_f1.py", "destination": "instrumentation/logger_f1.py", "sha256": "9879bc3650b926097f2bdefa811d393348d22ed1eac300e547026cdaf48c20b9"}
+  ]
+}

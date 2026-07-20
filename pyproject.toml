@@ -1,0 +1,66 @@
+[project]
+name = "compliance-event-leads"
+version = "0.1.0"
+description = "Validation and fulfillment tooling for compliance-event lead products."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[project.scripts]
+cel = "compliance_leads.cli:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis",
+    "mypy",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = true
+
+[tool.uv.build-backend]
+module-name = "compliance_leads"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = [
+    "experiments/f1_backflow/preregistered",
+    "experiments/f1_backflow/instrumentation",
+    "experiments/c6_restaurants/instrumentation",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+exclude = [
+    "experiments/f1_backflow/preregistered/",
+    "experiments/f1_backflow/instrumentation/",
+    "experiments/c6_restaurants/instrumentation/",
+]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+testpaths = ["tests"]
+markers = ["live: accesses a live external public source"]
+
+[tool.coverage.run]
+branch = true
+source = ["compliance_leads"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

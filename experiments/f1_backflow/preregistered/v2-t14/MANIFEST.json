@@ -1,0 +1,39 @@
+{
+  "manifest_version": 1,
+  "experiment": "f1_backflow",
+  "preregistration_version": "v2-t14",
+  "frozen_on": "2026-07-20",
+  "source_workspace": "original validation working directory",
+  "artifacts": [
+    {
+      "destination": "analyze_audit_v3.py",
+      "source": "f1/analyze_audit_v3.py",
+      "source_sha256": "ed6a739ca761f903f751e117ab573c4f2c5eb487e3a17c47f1e8cee1b4de62fd",
+      "migration": "byte-for-byte copy"
+    },
+    {
+      "destination": "OFFER.md",
+      "source": "f1/OFFER.md",
+      "source_sha256": "bdc1a467db3ad0bfa7afddbdcd27d5ecef228a67e0e046a0b875f679d44383d1",
+      "migration": "byte-for-byte copy"
+    },
+    {
+      "destination": "AUDIT_README.md",
+      "source": "f1/AUDIT_README.md",
+      "source_sha256": "091cd64a305bb2c1e4439679ebca2e7f18c2e6bf271d3d5b4377c7106e5249da",
+      "migration": "byte-for-byte copy"
+    },
+    {
+      "destination": "audit_schema.csv",
+      "source": "f1/out/audit_opportunities_100_v3.csv",
+      "source_header_sha256": "78673a87e17b8e46cf14c3eb20c58dd601e9c5d65bac8f6d3a8df2eb3be33c0c",
+      "migration": "header only; no row data copied"
+    }
+  ],
+  "prohibited_source_data_not_copied": [
+    "f1/out/audit_opportunities_100_v3.csv rows",
+    "f1/out/raw/",
+    "logs/",
+    "logs_backup/"
+  ]
+}

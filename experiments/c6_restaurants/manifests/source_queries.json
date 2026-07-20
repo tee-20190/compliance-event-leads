@@ -1,0 +1,19 @@
+{
+  "manifest_version": 1,
+  "captured_on": "2026-07-20",
+  "sources": [
+    {
+      "name": "DOHMH New York City Restaurant Inspection Results",
+      "dataset_id": "43nn-pn8j",
+      "base_url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json",
+      "read_only": true,
+      "required_fields": [
+        "camis",
+        "inspection_date",
+        "inspection_type",
+        "action",
+        "violation_code"
+      ]
+    }
+  ]
+}

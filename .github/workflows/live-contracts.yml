@@ -1,0 +1,32 @@
+name: Live public-source contracts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 11 * * 2"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+        with:
+          version: "0.11.29"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install pinned Python
+        run: uv python install 3.13.14
+      - name: Sync locked environment
+        run: uv sync --frozen
+      - name: Probe read-only public schemas
+        env:
+          RUN_LIVE_TESTS: "1"
+        run: uv run --frozen pytest -m live

@@ -1,0 +1,42 @@
+name: Experiment
+description: Propose or change a validation experiment.
+title: "exp: "
+labels: ["stage:validation", "type:experiment"]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Business objective and hypothesis
+    validations:
+      required: true
+  - type: textarea
+    id: protocol
+    attributes:
+      label: Preregistered protocol
+      description: Define population, sample, measures, thresholds, and decision rule.
+    validations:
+      required: true
+  - type: textarea
+    id: inputs_outputs
+    attributes:
+      label: Inputs and outputs
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Data and privacy impact
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance tests and failure handling
+    validations:
+      required: true
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: Explicit non-goals and rollback
+    validations:
+      required: true

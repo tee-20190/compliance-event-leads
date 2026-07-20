@@ -1,0 +1,3 @@
+n,property_key,charge_family,deliver_as_one_property_lead,distinct_service_event_confidence,contact_confidence,contact_role,enrichment_seconds,commercial_quality_pregrade,notes
+1,property-key:v1:synthetic-aw51,AW51,Y,High,High,owner,120,A,synthetic fixture only
+2,property-key:v1:synthetic-aw52,AW52,N,Low,Low,general_office,300,C,synthetic fixture only
