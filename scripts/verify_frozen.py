@@ -1,24 +1,28 @@
-"""Verify every immutable F1 preregistration artifact against SHA256SUMS."""
+"""Verify every immutable preregistration directory against its SHA256SUMS."""
 
 from hashlib import sha256
 from pathlib import Path
 from re import fullmatch
 
 ROOT = Path(__file__).resolve().parents[1]
-FROZEN = ROOT / "experiments" / "f1_backflow" / "preregistered" / "v2-t14"
-SUMS = FROZEN / "SHA256SUMS"
+EXPERIMENTS = ROOT / "experiments"
 
 
-def load_expected_hashes() -> dict[str, str]:
+def preregistration_directories() -> tuple[Path, ...]:
+    """Return every versioned directory that declares a SHA256SUMS file."""
+    return tuple(sorted(path.parent for path in EXPERIMENTS.glob("*/preregistered/*/SHA256SUMS")))
+
+
+def load_expected_hashes(sums: Path) -> dict[str, str]:
     """Parse the strict two-space SHA256SUMS representation."""
     expected: dict[str, str] = {}
-    for line_number, line in enumerate(SUMS.read_text(encoding="utf-8").splitlines(), start=1):
+    for line_number, line in enumerate(sums.read_text(encoding="utf-8").splitlines(), start=1):
         if not line.strip():
             continue
         digest, separator, name = line.partition("  ")
         if separator != "  " or fullmatch(r"[0-9a-f]{64}", digest) is None:
             raise ValueError(f"Invalid SHA256SUMS line {line_number}")
-        if Path(name).name != name or name == SUMS.name:
+        if Path(name).name != name or name == sums.name:
             raise ValueError(f"Unsafe or invalid artifact name on line {line_number}: {name!r}")
         if name in expected:
             raise ValueError(f"Duplicate artifact in SHA256SUMS: {name}")
@@ -26,21 +30,33 @@ def load_expected_hashes() -> dict[str, str]:
     return expected
 
 
-def verify() -> list[str]:
-    """Return mismatch messages; an empty list means the frozen set is exact."""
+def verify_directory(frozen: Path) -> list[str]:
+    """Return mismatch messages for one frozen version directory."""
     errors: list[str] = []
-    expected = load_expected_hashes()
-    actual_names = {path.name for path in FROZEN.iterdir() if path.is_file() and path != SUMS}
+    sums = frozen / "SHA256SUMS"
+    expected = load_expected_hashes(sums)
+    actual_names = {path.name for path in frozen.iterdir() if path.is_file() and path != sums}
     expected_names = set(expected)
     for name in sorted(expected_names - actual_names):
-        errors.append(f"missing frozen artifact: {name}")
+        errors.append(f"missing frozen artifact: {frozen.relative_to(ROOT) / name}")
     for name in sorted(actual_names - expected_names):
-        errors.append(f"unmanifested frozen artifact: {name}")
+        errors.append(f"unmanifested frozen artifact: {frozen.relative_to(ROOT) / name}")
     for name in sorted(expected_names & actual_names):
-        actual = sha256((FROZEN / name).read_bytes()).hexdigest()
+        actual = sha256((frozen / name).read_bytes()).hexdigest()
         if actual != expected[name]:
-            errors.append(f"hash mismatch: {name}: expected {expected[name]}, got {actual}")
+            errors.append(
+                f"hash mismatch: {frozen.relative_to(ROOT) / name}: "
+                f"expected {expected[name]}, got {actual}"
+            )
     return errors
+
+
+def verify() -> list[str]:
+    """Return all mismatches; an empty list means every frozen set is exact."""
+    directories = preregistration_directories()
+    if not directories:
+        return ["no preregistration SHA256SUMS files found"]
+    return [error for directory in directories for error in verify_directory(directory)]
 
 
 def main() -> int:
@@ -51,7 +67,14 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print(f"Frozen artifact verification passed ({len(load_expected_hashes())} files).")
+    directories = preregistration_directories()
+    total_files = sum(
+        len(load_expected_hashes(directory / "SHA256SUMS")) for directory in directories
+    )
+    print(
+        f"Frozen artifact verification passed "
+        f"({total_files} files across {len(directories)} preregistration set(s))."
+    )
     return 0
 
 

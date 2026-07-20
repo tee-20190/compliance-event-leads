@@ -7,9 +7,11 @@ from subprocess import CalledProcessError, run
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PROHIBITED_PREFIXES = ("f1/out/", "logs/", "logs_backup/")
-PROHIBITED_SUFFIXES = (".sqlite", ".sqlite3", ".db", ".parquet", ".jsonl")
+PROHIBITED_PREFIXES = ("f1/out/", "logs/", "logs_backup/", "migrations/")
+PROHIBITED_SUFFIXES = (".db", ".parquet", ".jsonl")
 PROHIBITED_BASENAMES = {".env", "dockerfile"}
+PROHIBITED_DATA_NAMES = {"heartbeat.csv", "audit_opportunities_100_v3.csv"}
+SQLITE_NAME = compile_pattern(r"\.sqlite(?:3)?(?:$|[-.])", IGNORECASE)
 SECRET_PATTERNS = {
     "private key": compile_pattern(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "GitHub token": compile_pattern(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b"),
@@ -50,10 +52,20 @@ def path_errors(paths: list[PurePosixPath]) -> list[str]:
             errors.append(f"operational file tracked under var/: {normalized}")
         if any(lowered.startswith(prefix) for prefix in PROHIBITED_PREFIXES):
             errors.append(f"prohibited operational path tracked: {normalized}")
-        if lowered.endswith(PROHIBITED_SUFFIXES):
+        if lowered.endswith(PROHIBITED_SUFFIXES) or SQLITE_NAME.search(path.name):
             errors.append(f"bulk data or database file tracked: {normalized}")
+        if path.name.lower().startswith(".env") and normalized != ".env.example":
+            errors.append(f"prohibited environment file tracked: {normalized}")
         if path.name.lower() in PROHIBITED_BASENAMES and normalized != ".env.example":
             errors.append(f"prohibited file tracked: {normalized}")
+        if path.name.lower().endswith("_state.csv") or path.name.lower() in PROHIBITED_DATA_NAMES:
+            errors.append(f"prohibited operational data file tracked: {normalized}")
+        if lowered.startswith("src/") and path.name.lower() in {
+            "utils.py",
+            "helpers.py",
+            "common.py",
+        }:
+            errors.append(f"prohibited catch-all source module tracked: {normalized}")
         if lowered.startswith(("apps/", "services/", "infra/", "terraform/", "docker/")):
             errors.append(f"premature architecture path tracked: {normalized}")
         if lowered.startswith(".github/workflows/") and "deploy" in path.name.lower():
@@ -66,7 +78,7 @@ def content_errors(paths: list[PurePosixPath]) -> list[str]:
     errors: list[str] = []
     for path in paths:
         local_path = ROOT / Path(path.as_posix())
-        if local_path.stat().st_size > 1_000_000:
+        if not local_path.exists() or local_path.stat().st_size > 1_000_000:
             continue
         try:
             content = local_path.read_text(encoding="utf-8")

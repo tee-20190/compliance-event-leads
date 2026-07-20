@@ -1,19 +1,26 @@
 {
-  "manifest_version": 1,
-  "captured_on": "2026-07-20",
-  "sources": [
-    {
-      "name": "DOHMH New York City Restaurant Inspection Results",
-      "dataset_id": "43nn-pn8j",
-      "base_url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json",
-      "read_only": true,
-      "required_fields": [
-        "camis",
-        "inspection_date",
-        "inspection_type",
-        "action",
-        "violation_code"
-      ]
-    }
-  ]
+ "dataset": "43nn-pn8j (DOHMH New York City Restaurant Inspection Results)",
+ "base": "https://data.cityofnewyork.us/resource/43nn-pn8j.json",
+ "logger_window": "inspection_date >= today-60d, $limit=200000, daily",
+ "record_key": "camis|inspection_date|inspection_type (violation rows aggregated: violation_codes set + critical_count)",
+ "fields": [
+  "camis",
+  "dba",
+  "boro",
+  "building",
+  "street",
+  "zipcode",
+  "phone",
+  "cuisine_description",
+  "inspection_date",
+  "inspection_type",
+  "action",
+  "violation_code",
+  "critical_flag",
+  "score",
+  "grade"
+ ],
+ "notes": [
+  "60-day window verified to genuinely contain exactly 15,000 rows on 2026-07-19 (count(*) checked; not a server cap)"
+ ]
 }

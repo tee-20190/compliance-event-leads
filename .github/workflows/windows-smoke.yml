@@ -28,7 +28,5 @@ jobs:
         run: uv python install 3.13.14
       - name: Sync locked environment
         run: uv sync --frozen
-      - name: Run Windows smoke tests
-        run: >-
-          uv run --frozen pytest -m "not live" tests/unit
-          tests/contract/test_repository_contracts.py
+      - name: Verify repository on Windows
+        run: uv run --frozen python scripts/verify.py

@@ -32,9 +32,9 @@ module-name = "compliance_leads"
 target-version = "py313"
 line-length = 100
 extend-exclude = [
-    "experiments/f1_backflow/preregistered",
-    "experiments/f1_backflow/instrumentation",
-    "experiments/c6_restaurants/instrumentation",
+    "experiments",
+    "docs/collaboration",
+    "scripts/legacy_task",
 ]
 
 [tool.ruff.lint]
@@ -47,9 +47,9 @@ strict = true
 warn_unused_ignores = true
 warn_redundant_casts = true
 exclude = [
-    "experiments/f1_backflow/preregistered/",
-    "experiments/f1_backflow/instrumentation/",
-    "experiments/c6_restaurants/instrumentation/",
+    "experiments/",
+    "docs/collaboration/",
+    "scripts/legacy_task/",
 ]
 
 [tool.pytest.ini_options]

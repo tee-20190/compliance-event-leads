@@ -20,6 +20,7 @@ COMMANDS = (
         "--cov-branch",
         "--cov-report=term-missing",
         "--cov-fail-under=85",
+        "tests",
     ),
     ("uv", "build", "--no-sources"),
 )

@@ -5,8 +5,8 @@ Last updated: 2026-07-20
 ## Current stage
 
 **Validation / Stage A.** F1 BackflowLeads is the active experiment. The founder's manual audit of
-the 100-property v3 sheet remains the current critical path. No Stage B payment evidence has been
-recorded in this repository.
+`audit_opportunities_100_v3.csv` in the ORIGINAL working directory remains the commercial critical
+path. No Stage B payment evidence has been recorded in this repository.
 
 Stage B requires at least three qualified firms to pay the $49 pilot price. Stage C requires
 delivered opportunities to pass buyer-quality, replacement-rate, fulfillment-time, and support
@@ -23,11 +23,11 @@ multi-tenant storage, cloud deployment, and customer-facing interfaces are not a
 
 ## Operational boundary
 
-The existing Windows scheduled task `ComplianceLeadLoggers` still invokes the original working
-directory. Its state, heartbeat, backups, raw exports, and live audit sheet were not copied here.
-Operational cutover is Migration B and requires a deliberate pause after the audit or explicit
-founder authorization. Until then, instrumentation in this repository is preserved source, not the
-production scheduler.
+Both daily loggers and the Windows scheduled task `ComplianceLeadLoggers` still run from the
+ORIGINAL working directory. Their state, heartbeat, backups, raw exports, and live audit sheet were
+not copied here. Migration B (operational cutover) has NOT occurred. It requires a deliberate pause
+after the audit or explicit founder authorization. Until then, instrumentation in this repository
+is preserved source, not the production scheduler.
 
 ## Frozen evidence
 
@@ -38,5 +38,6 @@ Any correction requires a new sibling version and an ADR.
 ## Next gate
 
 Complete the manual audit without exposing partial results, run the frozen analyzer, and review the
-resulting redacted aggregate evidence pack. Product implementation remains blocked until the
-documented commercial stage gate passes and a scoped implementation issue is approved.
+resulting redacted aggregate evidence pack. That evidence pack is the next gate; Stage B then
+requires three qualified firms to pay the $49 pilot price. Product implementation remains blocked
+until the relevant commercial gate passes and a scoped implementation issue is approved.

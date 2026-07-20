@@ -1,5 +1,0 @@
--- Repository-foundation marker only.
---
--- Stage B has not passed, so no operational SQLite schema is authorized and this file contains no
--- executable SQL. Do not record it as applied. A future Stage B issue must add the first actual
--- forward-only migration without rewriting this historical marker.

@@ -1,1 +1,0 @@
-"""HPD source translation boundary."""

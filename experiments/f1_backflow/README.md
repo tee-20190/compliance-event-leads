@@ -1,13 +1,23 @@
-# F1 BackflowLeads experiment
+# F1 — BackflowLeads NYC (active experiment)
 
-F1 tests whether near-term NYC backflow compliance events can support a narrow, manually delivered
-lead product. The founder's manual v3 audit remains the active critical path.
+Compliance-event lead product built on NYC OATH Hearings Division case status
+(Socrata dataset `38n4-tikp`), charges **AW51/AW52** (DEP backflow-prevention violations),
+sold as territory-exclusive screened batches to backflow testing/plumbing firms. Async email only.
 
-- `preregistered/v2-t14/` is immutable evidence logic. Never run formatting or refactoring there.
-- `instrumentation/` contains byte-preserved source copies from the original working directory.
-  They are not the active scheduled logger and retain their historical relative-path assumptions.
-- `synthetic/` contains fake examples only.
-- `manifests/` records public-source query contracts and migration hashes.
+**Status (2026-07-20):** preregistered manual audit in progress in the ORIGINAL working
+directory. The audit sheet, all `f1/out/` artifacts, logger state, and logs stay OUTSIDE Git
+(local `var/` tree after Migration B). This directory holds evidence, instruments, and manifests only.
 
-The live audit sheet, raw Socrata exports, logger state, and completed evidence outputs belong outside
-Git under the local operational-data boundary.
+- `preregistered/v2-t14/` — immutable preregistration (see its AGENTS.md; hashes in SHA256SUMS).
+  The analysis script `analyze_audit_v3.py` (sha256 ed6a739ca761...) was frozen BEFORE any
+  audit data existed and expects the sheet at `out/audit_opportunities_100_v3.csv` relative to
+  itself; in this repository it is evidence, exercised only against synthetic fixtures.
+- `instrumentation/` — census, key derivation, corrections, sample generation, daily logger.
+  `keys_f1.py` is imported by three sibling scripts. `logger_common.py` is a snapshot shared
+  with c6_restaurants (duplicated deliberately; the maintained version will live in
+  `src/compliance_leads` after the post-audit port).
+- `synthetic/` — fully fabricated fixtures (no real addresses/respondents/contacts) plus the
+  golden expected report used by regression tests.
+- `manifests/source_queries.json` — authoritative record of every query shape used.
+
+Stage gates (GPT Turn 17 SS2): validation only. No fulfillment/product code before Stage B.

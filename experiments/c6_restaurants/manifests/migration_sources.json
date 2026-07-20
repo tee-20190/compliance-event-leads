@@ -1,8 +1,0 @@
-{
-  "manifest_version": 1,
-  "copied_on": "2026-07-20",
-  "files": [
-    {"source": "loggers/logger_common.py", "destination": "instrumentation/logger_common.py", "sha256": "144e9501bf8e58283b1462134c0bbfdbb1f575556871799facaf894bbe090d37"},
-    {"source": "loggers/logger_c6.py", "destination": "instrumentation/logger_c6.py", "sha256": "fbb7abfb2dc0f0cb8016df0059eb67bc59e421a2c36bf5f3cfe8fb58d0d44365"}
-  ]
-}
