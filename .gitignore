@@ -1,0 +1,41 @@
+# Environment
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Operational state
+var/*
+!var/README.md
+
+# Existing/local validation outputs
+f1/out/
+logs/
+logs_backup/
+
+# Databases and bulk data
+*.sqlite
+*.sqlite3
+*.db
+*.parquet
+*.jsonl
+
+# Local editor and OS state
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

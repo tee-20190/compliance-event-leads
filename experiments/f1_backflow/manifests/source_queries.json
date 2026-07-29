@@ -1,0 +1,39 @@
+{
+ "dataset": "38n4-tikp (OATH Hearings Division Case Status)",
+ "base": "https://data.cityofnewyork.us/resource/38n4-tikp.json",
+ "metadata": "https://data.cityofnewyork.us/api/views/38n4-tikp.json",
+ "charge_filter": "charge_1_code in('AW51','AW52')",
+ "census_window": "violation_date >= '2024-07-01' (24mo, frozen analysis date 2026-07-20)",
+ "open_pool_where": "charge_1_code in('AW51','AW52') AND (hearing_date >= TODAY OR compliance_status = 'Penalty Due')",
+ "logger_window": "violation_date >= today-120d, key=ticket_number, daily via scheduled task",
+ "fields": [
+  "ticket_number",
+  "violation_date",
+  "charge_1_code",
+  "hearing_date",
+  "hearing_status",
+  "compliance_status",
+  "penalty_imposed",
+  "paid_amount",
+  "balance_due",
+  "violation_details",
+  "respondent_last_name",
+  "respondent_address_house",
+  "respondent_address_borough",
+  "respondent_address_zip_code",
+  "violation_location_house",
+  "violation_location_street_name",
+  "violation_location_borough",
+  "violation_location_zip_code"
+ ],
+ "hpd_enrichment": {
+  "registrations": "https://data.cityofnewyork.us/resource/tesw-yqqr.json",
+  "contacts": "https://data.cityofnewyork.us/resource/feu5-w2e2.json",
+  "join": "housenumber+boro -> registrationid -> head-officer contacts (names + business addresses, no phones)"
+ },
+ "notes": [
+  "block/lot (BBL) fields exist but are 0% populated for AW rows",
+  "dataset has NO respondent street-address field (house+borough+zip only)",
+  "rowsUpdatedAt from metadata endpoint; per-row JSON omits null fields \u2014 never infer schema from one row"
+ ]
+}

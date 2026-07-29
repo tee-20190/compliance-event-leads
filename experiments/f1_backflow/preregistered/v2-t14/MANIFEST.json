@@ -1,0 +1,271 @@
+{
+ "generated": "2026-07-20",
+ "generator": "Fable 5 Turn 18 build_staging.py",
+ "source_root": "C:\\Users\\15516\\potential business test",
+ "files": [
+  {
+   "repo_path": "experiments/f1_backflow/preregistered/v2-t14/analyze_audit_v3.py",
+   "source": "f1\\analyze_audit_v3.py",
+   "sha256": "ed6a739ca761f903f751e117ab573c4f2c5eb487e3a17c47f1e8cee1b4de62fd",
+   "bytes": 25372,
+   "role": "preregistered",
+   "frozen": true
+  },
+  {
+   "repo_path": "experiments/f1_backflow/preregistered/v2-t14/OFFER.md",
+   "source": "f1\\OFFER.md",
+   "sha256": "bdc1a467db3ad0bfa7afddbdcd27d5ecef228a67e0e046a0b875f679d44383d1",
+   "bytes": 3273,
+   "role": "preregistered",
+   "frozen": true
+  },
+  {
+   "repo_path": "experiments/f1_backflow/preregistered/v2-t14/AUDIT_README.md",
+   "source": "f1\\AUDIT_README.md",
+   "sha256": "091cd64a305bb2c1e4439679ebca2e7f18c2e6bf271d3d5b4377c7106e5249da",
+   "bytes": 5062,
+   "role": "preregistered",
+   "frozen": true
+  },
+  {
+   "repo_path": "experiments/f1_backflow/preregistered/v2-t14/audit_schema.csv",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "bdac0b559eb4585cdf51472226eacb536fd63b482e4af0633cc4e6efed98bccf",
+   "bytes": 903,
+   "role": "preregistered",
+   "frozen": true
+  },
+  {
+   "repo_path": "experiments/f1_backflow/preregistered/v2-t14/AGENTS.md",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "3cb023a090b9d9528965255af63c394b9f93a034dadcca15cbbaa2406ec67b02",
+   "bytes": 330,
+   "role": "preregistered",
+   "frozen": true
+  },
+  {
+   "repo_path": "experiments/f1_backflow/instrumentation/census_f1.py",
+   "source": "f1\\census_f1.py",
+   "sha256": "88fb13ce9de4279a54bc468b529bd611ed25a758819f24f0017968ef1d983f86",
+   "bytes": 14739,
+   "role": "instrumentation",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/instrumentation/keys_f1.py",
+   "source": "f1\\keys_f1.py",
+   "sha256": "e220f01d2f82a469f2b55a835d8f91df04db7d156e400a5ece0349ccd60f0dee",
+   "bytes": 2622,
+   "role": "instrumentation",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/instrumentation/t8_corrections.py",
+   "source": "f1\\t8_corrections.py",
+   "sha256": "77275d8769095f2af62d22dbfda4f010a7bf6acdda9462d86f364e733e24e6be",
+   "bytes": 3795,
+   "role": "instrumentation",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/instrumentation/augment_audit_t8.py",
+   "source": "f1\\augment_audit_t8.py",
+   "sha256": "8f531dbd26e1e57241aa00ed06009a63b4c31ca80625f664faaf2e17dba9b5d7",
+   "bytes": 3644,
+   "role": "instrumentation",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/instrumentation/gen_audit_v3.py",
+   "source": "f1\\gen_audit_v3.py",
+   "sha256": "ff8dbda73095c1b4f291dbee20c018e126f5fa6d2df3e8f4f570e1c63bcd3366",
+   "bytes": 10796,
+   "role": "instrumentation",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/instrumentation/logger_f1.py",
+   "source": "loggers\\logger_f1.py",
+   "sha256": "9879bc3650b926097f2bdefa811d393348d22ed1eac300e547026cdaf48c20b9",
+   "bytes": 1976,
+   "role": "instrumentation",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/instrumentation/logger_common.py",
+   "source": "loggers\\logger_common.py",
+   "sha256": "144e9501bf8e58283b1462134c0bbfdbb1f575556871799facaf894bbe090d37",
+   "bytes": 4958,
+   "role": "instrumentation",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/c6_restaurants/instrumentation/logger_c6.py",
+   "source": "loggers\\logger_c6.py",
+   "sha256": "fbb7abfb2dc0f0cb8016df0059eb67bc59e421a2c36bf5f3cfe8fb58d0d44365",
+   "bytes": 2701,
+   "role": "instrumentation",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/c6_restaurants/instrumentation/logger_common.py",
+   "source": "loggers\\logger_common.py",
+   "sha256": "144e9501bf8e58283b1462134c0bbfdbb1f575556871799facaf894bbe090d37",
+   "bytes": 4958,
+   "role": "instrumentation",
+   "frozen": false
+  },
+  {
+   "repo_path": "scripts/legacy_task/run_loggers.ps1",
+   "source": "loggers\\run_loggers.ps1",
+   "sha256": "2604a5b1cc3f1ecf854faa563f2b877ce4d0d4bcbe55cc135b0fd64d0d32c7ce",
+   "bytes": 1323,
+   "role": "legacy-ops",
+   "frozen": false
+  },
+  {
+   "repo_path": "scripts/legacy_task/setup_task.ps1",
+   "source": "loggers\\setup_task.ps1",
+   "sha256": "b337f61a1f01e35cdca184944841df83257c29b5e4846f03b51743fc91551351",
+   "bytes": 806,
+   "role": "legacy-ops",
+   "frozen": false
+  },
+  {
+   "repo_path": "scripts/legacy_task/README.md",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "5961d137edfb95e7496d007985f556f434d7a274a4017733a324ab7e2f6f8720",
+   "bytes": 556,
+   "role": "legacy-ops",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/README.md",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "a6f24bbb19db10b74c8aa88d71743a321abc009e632bf71a4d76f1540811523e",
+   "bytes": 1625,
+   "role": "docs",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/c6_restaurants/README.md",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "3f4f3ec53d6b5ec80c1ca3589eb172ff1e792d475690c9c3b8646d5d0abc63fe",
+   "bytes": 651,
+   "role": "docs",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/manifests/source_queries.json",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "068fc2e18e2ce73068d20599aaf1437f5cb26685499efe91295810a09e413cf2",
+   "bytes": 1583,
+   "role": "manifest",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/c6_restaurants/manifests/source_queries.json",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "69b0d295c675dff6a7da167182b36fd9157307ab5015c1f91e133fa67d312238",
+   "bytes": 711,
+   "role": "manifest",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/synthetic/gen_synthetic_audit.py",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "326dc99ad675e5bc41c9ba425d311a6e3516ed941fd769f63a3f61e867d48a5f",
+   "bytes": 3617,
+   "role": "fixture",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/synthetic/audit_input.csv",
+   "source": "generated by gen_synthetic_audit.py (seed-free deterministic)",
+   "sha256": "0351eb9266bdf9c338e15f7aa166eceb5dfff3c3745bdd920edbf258813a2ba5",
+   "bytes": 33608,
+   "role": "fixture",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/synthetic/source_records.json",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "ed632de45438f593159cb9f0f05a0434cc10addfa907172ab7cf9ff4644f9d60",
+   "bytes": 5619,
+   "role": "fixture",
+   "frozen": false
+  },
+  {
+   "repo_path": "experiments/f1_backflow/synthetic/expected_report.json",
+   "source": "generated 2026-07-20 (Fable 5, Turn 18)",
+   "sha256": "843ddfa6fbe36599becafefcd6d8d8e9d875da3609cd243a063143a8bbbcb45c",
+   "bytes": 7108,
+   "role": "fixture",
+   "frozen": false
+  },
+  {
+   "repo_path": "docs/collaboration/TURN_01_FABLE5.md",
+   "source": "TURN_01_FABLE5.md",
+   "sha256": "607c264cea94340865e783b1078925bc63a8d468c73a90201318add169fd262f",
+   "bytes": 23381,
+   "role": "decision-record",
+   "frozen": false
+  },
+  {
+   "repo_path": "docs/collaboration/TURN_03_FABLE5.md",
+   "source": "TURN_03_FABLE5.md",
+   "sha256": "ffe20c05b4efe0ac0c11ac5956e744fc91776225a75e0d411b280204094ec7a4",
+   "bytes": 23809,
+   "role": "decision-record",
+   "frozen": false
+  },
+  {
+   "repo_path": "docs/collaboration/TURN_05_FABLE5.md",
+   "source": "TURN_05_FABLE5.md",
+   "sha256": "c7be3bfea84137add046555d9895e3f452416670bdc4db977086379eaaaff808",
+   "bytes": 20605,
+   "role": "decision-record",
+   "frozen": false
+  },
+  {
+   "repo_path": "docs/collaboration/TURN_07_FABLE5.md",
+   "source": "TURN_07_FABLE5.md",
+   "sha256": "077711f645fe3f462a5689c4016a106d202bbe653c192d6c323a84cb7144adda",
+   "bytes": 12015,
+   "role": "decision-record",
+   "frozen": false
+  },
+  {
+   "repo_path": "docs/collaboration/TURN_09_FABLE5.md",
+   "source": "TURN_09_FABLE5.md",
+   "sha256": "44a39e1ee1c6f99eec3268c2fd7336fdbf9e611c88197e8a85d52028cc90198e",
+   "bytes": 7061,
+   "role": "decision-record",
+   "frozen": false
+  },
+  {
+   "repo_path": "docs/collaboration/TURN_11_FABLE5.md",
+   "source": "TURN_11_FABLE5.md",
+   "sha256": "6eeb755ecea973f1747aa68d6daabd807f95c35333bcef4a8022a6591107c522",
+   "bytes": 8096,
+   "role": "decision-record",
+   "frozen": false
+  },
+  {
+   "repo_path": "docs/collaboration/TURN_13_FABLE5.md",
+   "source": "TURN_13_FABLE5.md",
+   "sha256": "f2b26bab9ea9fae64c2fbe3c37eaada3603c9dab0578bd575b8e84d8f65f0cea",
+   "bytes": 4724,
+   "role": "decision-record",
+   "frozen": false
+  },
+  {
+   "repo_path": "docs/collaboration/TURN_15_FABLE5.md",
+   "source": "TURN_15_FABLE5.md",
+   "sha256": "ff098ccf012560bfb2956ec0bfb8cd5df6dc7de59e0ba988b3fcd5dfd4548bb6",
+   "bytes": 5098,
+   "role": "decision-record",
+   "frozen": false
+  }
+ ]
+}

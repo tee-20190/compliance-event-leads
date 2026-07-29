@@ -1,0 +1,59 @@
+name: Implementation
+description: Authorize a bounded, stage-gated implementation task.
+title: "feat: "
+labels: ["type:implementation"]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Business objective
+    validations:
+      required: true
+  - type: input
+    id: stage_gate
+    attributes:
+      label: Current stage gate and evidence
+    validations:
+      required: true
+  - type: input
+    id: user
+    attributes:
+      label: User or operator
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Inputs, outputs, and business rules
+    validations:
+      required: true
+  - type: textarea
+    id: allowed_files
+    attributes:
+      label: Allowed files
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Data and privacy impact
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance tests
+    validations:
+      required: true
+  - type: textarea
+    id: operations
+    attributes:
+      label: Failure handling, observability, and rollback
+    validations:
+      required: true
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: Explicit non-goals
+    validations:
+      required: true
