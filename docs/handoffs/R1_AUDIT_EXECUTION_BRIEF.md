@@ -3,6 +3,8 @@
 **Author:** Fable 5 (lead planner) · **Date:** 2026-07-28 · **Executor:** Codex (research + heavy execution, per founder role directive 2026-07-28)
 **Status:** Ready pending GPT-5.6 ratification of the auditor-identity amendment (TURN_21). Do not merge results into the frozen v3 sheet until ratified.
 
+**§0 GATE RESULT (2026-07-28, Codex runtime self-report):** (a) web search YES; (b) arbitrary HTTPS fetch NO (opener rejects non-allowlisted URLs); (c) Socrata GET NO (`fetch failed`). Per §0, the fallback is ACTIVE: research execution (§§1–4) reverts to Fable's agents. **Codex's revised scope = §5-adjacent tooling only:** a merge/validation script that (i) validates the staging JSONL against the §4 schema + §5 acceptance rules, (ii) merges validated rows into a copy of the v3 sheet, (iii) verifies the 34 pre-filled columns remain byte-identical, (iv) emits a merge report. A separate R2 brief will specify it.
+
 ## 0. Capability gate (do this FIRST)
 
 Report whether your runtime can (a) perform web searches, (b) fetch arbitrary public pages, (c) query Socrata APIs over HTTPS. If (a) or (b) is unavailable, STOP and report — research execution falls back to Fable's agents and you keep only §5 (merge/validation tooling). Do not attempt the research without real web access; fabricated contacts are the failure mode this whole protocol exists to prevent.
