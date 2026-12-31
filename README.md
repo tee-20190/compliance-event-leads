@@ -1,6 +1,6 @@
 # Compliance Event Leads
 
-Private validation and, only after the documented stage gates pass, fulfillment tooling for
+Validation and, only after the documented stage gates pass, fulfillment tooling for
 compliance-event lead products. The first commercial experiment is **BackflowLeads** (`f1_backflow`);
 the second portability instrument is `c6_restaurants`.
 

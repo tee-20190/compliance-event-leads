@@ -1,6 +1,6 @@
 # Security policy
 
-This is a private, validation-stage repository. Report suspected vulnerabilities privately to the
+This is a validation-stage repository. Report suspected vulnerabilities privately to the
 repository owner through GitHub's private vulnerability reporting channel. Do not open a public
 issue containing secrets, private operational data, contact details, buyer information, or exploit
 instructions.
